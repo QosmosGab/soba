@@ -1001,6 +1001,18 @@ main > .band + section::before,main > #setup + section::before{display:none}
 .gx-fix{margin-top:22px;padding-top:14px;border-top:1px solid var(--line);font-size:14.5px;color:var(--muted);min-height:2.9em}
 .gx-fix b{color:#0077E6;font-weight:600;margin-right:4px}
 @media (max-width:520px){.br{grid-template-columns:96px minmax(0,1fr) 22px;font-size:13.5px}}
+
+/* round 9: band in black and white */
+.band{--deep:#0B1A2B;background:linear-gradient(160deg,#0B1A2B,#122235)}
+.band::before{display:none}
+.band .kick::before{background:#fff}
+.band-head .lede{color:#aab6c4}
+.bc small{color:#8d9bab}
+.bc p{color:#dfe6ee}
+.bc .node{box-shadow:0 0 0 6px rgba(255,255,255,.1)}
+.band-cols .rail i{background:linear-gradient(90deg,transparent,rgba(255,255,255,.5),#fff,transparent)}
+@media (max-width:700px){.band-cols .rail i{background:linear-gradient(180deg,transparent,rgba(255,255,255,.5),#fff,transparent)}}
+.gx-cq{margin-top:4px}
 </style>
 
 <body>
@@ -1039,7 +1051,7 @@ main > .band + section::before,main > #setup + section::before{display:none}
     <div class="wrap">
       <div class="band-head">
         <span class="kick">What we do</span>
-        <h2>AI for your whole sales team.</h2>
+        <h2>Drive revenue and productivity across your sales team.</h2>
         <p class="lede">From the counter to the truck to the manager's desk, Soba quotes, follows up, finds new jobs and keeps the records, so your people spend the day selling. All for the price of a small subscription.</p>
       </div>
       <div class="band-cols" aria-label="The four parts of Soba">
@@ -1048,8 +1060,7 @@ main > .band + section::before,main > #setup + section::before{display:none}
           <span class="node" aria-hidden="true"></span>
           <small>The counter and estimators</small>
           <h3>Inside sales</h3>
-          <p>Every quote out the same day.</p>
-          <span class="live"><i></i><b>Quote ready</b> Lot 22 · Hillside Homes · $29,830</span>
+          <p>More from the customers you already have.</p>
           <span class="go">See inside sales <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
         </a>
         <a class="bc" href="#field" style="--d:1">
@@ -1057,7 +1068,6 @@ main > .band + section::before,main > #setup + section::before{display:none}
           <small>Outside reps</small>
           <h3>Field sales</h3>
           <p>First to every new job.</p>
-          <span class="live"><i></i><b>New permit</b> 14 Elm St · intro drafted</span>
           <span class="go">See field sales <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
         </a>
         <a class="bc" href="#team" style="--d:2">
@@ -1065,7 +1075,6 @@ main > .band + section::before,main > #setup + section::before{display:none}
           <small>Every rep</small>
           <h3>Team productivity</h3>
           <p>Less admin, more time selling.</p>
-          <span class="live"><i></i><b>Day planned</b> 6 stops · 41 miles</span>
           <span class="go">See team productivity <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
         </a>
         <a class="bc" href="#command" style="--d:3">
@@ -1073,7 +1082,6 @@ main > .band + section::before,main > #setup + section::before{display:none}
           <small>Managers and owners</small>
           <h3>Command center</h3>
           <p>Every quote, rep and yard in one view.</p>
-          <span class="live"><i></i><b>Lost quotes</b> 38% priced out · see why</span>
           <span class="go">See command center <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
         </a>
       </div>
@@ -1085,8 +1093,8 @@ main > .band + section::before,main > #setup + section::before{display:none}
     <div class="wrap prod">
       <div class="copy">
         <span class="kick">Inside sales</span>
-        <h2>Every quote out the same day.</h2>
-        <p class="lede">For sales coordinators, counter staff and estimators.</p>
+        <h2>Make more money from the customers you already have.</h2>
+        <p class="lede">Answer every request and win more of every order.</p>
         <ul class="feats"><li><b>Plans in, quote out</b><span>Plans, emails and texts become a takeoff and a drafted quote, at each customer’s price level, straight into your ERP.</span></li><li><b>Never miss a request</b><span>Calls, texts and emails answered, after hours too, with stock and delivery status in seconds.</span></li><li><b>Every open quote followed up</b><span>Until it’s won or lost, and re-priced when lumber moves.</span></li></ul>
       </div>
       <div class="shot">
@@ -1121,7 +1129,7 @@ main > .band + section::before,main > #setup + section::before{display:none}
       <div class="copy">
         <span class="kick">Field sales</span>
         <h2>First to every new job.</h2>
-        <p class="lede">For outside reps and specialists.</p>
+        <p class="lede">Find every new build in your territory and win it phase by phase.</p>
         <ul class="feats"><li><b>Every new job, the day it’s permitted</b><span>New permits, builders and job sites in your territory, with the person to call and the intro drafted.</span></li><li><b>In the hunt for every phase</b><span>Soba tracks each job and tells your rep to call before windows, doors or trim.</span></li><li><b>More from every customer</b><span>Quiet accounts flagged before a competitor takes them, and the rest of the house quoted with the framing.</span></li></ul>
       </div>
       <div class="shot">
@@ -1149,13 +1157,12 @@ main > .band + section::before,main > #setup + section::before{display:none}
       <div class="copy">
         <span class="kick">Team productivity</span>
         <h2>Less admin, more time selling.</h2>
-        <p class="lede">For every rep.</p>
+        <p class="lede">Calls logged, days planned and paperwork chased, so reps stay in front of customers.</p>
         <ul class="feats"><li><b>A CRM nobody fills in</b><span>Calls, texts and emails log themselves and match your ERP. Ask it anything.</span></li><li><b>Every day planned before it starts</b><span>Who to call and visit, in drive order, with a brief before every stop.</span></li><li><b>Paperwork handled</b><span>Credit applications pre-filled and chased until the account opens.</span></li></ul>
       </div>
       <div class="shot">
         <div class="mcard gx" id="gCall" aria-label="A customer calls in an order; Soba picks the items out of the call and turns them into a quote with no typing">
-          <div class="gx-h"><b class="gx-n"><em>0</em> keystrokes</b><span>The call becomes a quote on its own</span></div>
-          <div class="gx-cq">
+                    <div class="gx-cq">
             <div class="cq-phone">
               <div class="cq-top"><span class="av">HH</span><div><b>Hillside Homes</b><small>Incoming call</small></div></div>
               <div class="cq-wave"><i style="--i:0"></i><i style="--i:1"></i><i style="--i:2"></i><i style="--i:3"></i><i style="--i:4"></i><i style="--i:5"></i><i style="--i:6"></i><i style="--i:7"></i><i style="--i:8"></i><i style="--i:9"></i><i style="--i:10"></i><i style="--i:11"></i><i style="--i:12"></i><i style="--i:13"></i><i style="--i:14"></i><i style="--i:15"></i><i style="--i:16"></i><i style="--i:17"></i><i style="--i:18"></i><i style="--i:19"></i><i style="--i:20"></i><i style="--i:21"></i></div>
@@ -1180,15 +1187,14 @@ main > .band + section::before,main > #setup + section::before{display:none}
       <div class="copy">
         <span class="kick">Command center</span>
         <h2>Every quote, rep and yard in one view.</h2>
-        <p class="lede">For sales managers and owners.</p>
+        <p class="lede">See why quotes are lost and how every rep and yard is doing, as it happens.</p>
         <ul class="feats"><li><b>Know why quotes are lost</b><span>Priced out, too slow, out of stock or never followed up, and what to stock because of it.</span></li><li><b>Every rep and location, live</b><span>Quotes, win rate, reply time and sales against goal. No reports to build.</span></li><li><b>Run every yard as one</b><span>Stock found across locations, and what works at one yard shared with the rest.</span></li></ul>
       </div>
       <div class="shot">
-        <div class="mcard gx" id="gLost" aria-label="Lost quotes this month by reason, for all yards and for each yard">
-          <div class="gx-h"><b class="gx-n"><em class="n">34</em> lost quotes</b><span>This month, and why each one was lost</span></div>
-          <div class="gx-yards"><button class="on" data-y="0">All yards</button><button data-y="1">Main St</button><button data-y="2">Route 9</button><button data-y="3">Harbor</button></div>
-          <div class="gx-bars"><div class="br"><span>Priced out</span><span class="trk"><span class="fl"></span></span><b>0</b></div><div class="br"><span>Too slow</span><span class="trk"><span class="fl"></span></span><b>0</b></div><div class="br"><span>Out of stock</span><span class="trk"><span class="fl"></span></span><b>0</b></div><div class="br"><span>No follow-up</span><span class="trk"><span class="fl"></span></span><b>0</b></div></div>
-          <p class="gx-fix"><b>Fix first</b> <span></span></p>
+        <div class="mcard gx" id="gGrid" aria-label="Every quote from every yard as squares, which regroup by the reason each lost quote was lost">
+          <div class="gx-h"><b class="gx-n"><em class="n">64</em> <span class="w">quotes</span></b><span class="sub">Every quote from every yard</span></div>
+          <div class="gx-ug"></div>
+          <div class="gx-tog"><button class="on" data-v="0">All quotes</button><button data-v="1">Why we lost</button></div>
         </div>
       </div>
     </div>
@@ -1199,8 +1205,8 @@ main > .band + section::before,main > #setup + section::before{display:none}
     <div class="wrap">
       <div class="sec-left">
         <span class="kick">Who it's for</span>
-        <h2>Built for sales teams that go out and win new accounts.</h2>
-        <p class="lede">For lumberyards and LBM dealers, equipment rental and dealers, and the suppliers who sell to the same contractors. Whether your reps drive a territory or work the phones from the yard, Soba gives every one of them more to sell.</p>
+        <h2>Built for sales teams that win new accounts.</h2>
+        <p class="lede">For lumberyards, equipment dealers and the suppliers who sell to the same contractors.</p>
       </div>
       <div class="trades" role="tablist" aria-label="Industries" id="trades">
         <button class="tr on" role="tab" aria-selected="true" aria-controls="tp" data-t="lbm" id="t-lbm">Lumber and LBM</button>
@@ -1213,7 +1219,7 @@ main > .band + section::before,main > #setup + section::before{display:none}
         <div class="tp-art" id="tp-art"></div>
         <div class="tp-main">
           <h3 id="tp-h">Lumber and building materials</h3>
-          <p class="tp-who" id="tp-who">Lumberyards, LBM dealers, roofing, siding, millwork and masonry suppliers.</p>
+          <p class="tp-who" id="tp-who">Lumberyards, LBM dealers, millwork and masonry suppliers.</p>
           <p class="tp-head" id="tp-head">Reach the builder the day the permit is issued.</p>
           <ul class="tp-pains" id="tp-list"></ul>
         </div>
@@ -1328,11 +1334,11 @@ let ticking=false; addEventListener('scroll',()=>{ if(!ticking){ ticking=true; r
   };
   const BG={lbm:['#f8c8a4','#c8703c'],rent:['#8FD3FF','#0099FF'],win:['#c9e8f2','#3a8fb0'],trade:['#a8e6f0','#1f9bb5'],roof:['#f6b9a8','#c4563a']};
   const T={
-    lbm:['Lumber and building materials','Lumberyards, LBM dealers, roofing, siding, millwork and masonry suppliers.','Reach the builder the day the permit is issued.',[['New permits, every morning','Builders and remodelers starting work near your yard, with the person to call.'],['Takeoffs and quotes the same day','Material lists priced from your price book and sent while the builder is still deciding.'],['Keep builders from drifting','Spot when a builder starts buying elsewhere, and get a rep there first.']]],
-    rent:['Equipment rental and dealers','Rental companies, and construction, compact, ag and forklift dealers.','Be on the jobsite before the equipment shows up.',[['Every new jobsite in your territory','Permits and projects, with the superintendent to call.'],['Quotes from your rate card','Rental and sale quotes out the same day, followed up until they book.'],['Rentals that turn into sales','Long rentals and aging fleets flagged as buyers, and quiet accounts called back.']]],
-    win:['Windows, doors and trusses','Window, door and millwork dealers, and truss and wall panel makers.','Win the package before the framing goes up.',[['New homes and subdivisions','Permits and new phases, with the builder and framer to call.'],['Packages quoted from the plans','Window, door and truss packages priced and sent the same day.'],['Catch the next phase','Repeat builders flagged the moment a new phase is permitted.']]],
-    trade:['HVAC, plumbing and electrical supply','Independent HVAC, plumbing and electrical supply houses.','Get to the contractor before the first rough-in.',[['New jobs from permits','Mechanical, plumbing and electrical permits, with the contractor to call.'],['Bids and packages, fast','Equipment and material packages priced from your price book the same day.'],['Win back counter regulars','Contractors who stopped coming in, flagged for a visit.']]],
-    roof:['Roofing, drywall and insulation','Roofing, siding, drywall and insulation distributors.','Reach the contractor before the job is bid.',[['New jobs from permits','Reroofs, new builds and remodels, with the contractor to call.'],['Jobsite deliveries, quoted fast','Material lists priced and delivery booked in one reply.'],['Win back quiet contractors','Crews who stopped ordering, called before a competitor gets them.']]]
+    lbm:['Lumber and building materials','Lumberyards, LBM dealers, millwork and masonry suppliers.','Reach the builder the day the permit is issued.',[['New permits, every morning','With the person to call.'],['Quotes the same day','Priced from your price book.'],['Keep builders from drifting','Spot it early, send a rep.']]],
+    rent:['Equipment rental and dealers','Rental companies and equipment dealers.','Be on the jobsite before the equipment shows up.',[['Every new jobsite','With the superintendent to call.'],['Quotes from your rate card','Out the same day, followed up.'],['Rentals that turn into sales','Long rentals flagged as buyers.']]],
+    win:['Windows, doors and trusses','Window, door and millwork dealers, truss and panel makers.','Win the package before the framing goes up.',[['New homes and subdivisions','With the builder to call.'],['Packages quoted from plans','Priced and sent the same day.'],['Catch the next phase','Repeat builders flagged early.']]],
+    trade:['HVAC, plumbing and electrical supply','Independent supply houses.','Get to the contractor before the first rough-in.',[['New jobs from permits','With the contractor to call.'],['Packages, fast','Priced the same day.'],['Win back counter regulars','Lapsed contractors flagged.']]],
+    roof:['Roofing, drywall and insulation','Roofing, siding, drywall and insulation distributors.','Reach the contractor before the job is bid.',[['New jobs from permits','With the contractor to call.'],['Deliveries quoted fast','Priced and booked in one reply.'],['Win back quiet contractors','Called before a competitor.']]]
   };
   const box=$('#trades'); if(!box) return;
   const esc=t=>String(t).replace(/&/g,'&amp;').replace(/</g,'&lt;');
@@ -1454,16 +1460,23 @@ let ticking=false; addEventListener('scroll',()=>{ if(!ticking){ ticking=true; r
       s=0;return 300}
     if(!RM){box.classList.add('anim');run(Cq,step)}}
 
-  /* command center: lost quotes by reason, yard by yard */
-  const Ls=document.getElementById('gLost');
-  if(Ls){const V=[[13,9,7,5],[6,2,3,1],[4,5,1,3],[3,2,3,1]],F=['Most were priced out. See which items to re-price.','Priced out on framing packages.','Too slow. Quotes went out the next day.','Out of stock. OSB ran out twice.'];
-    const bars=[...Ls.querySelectorAll('.br')],n=Ls.querySelector('.n'),fix=Ls.querySelector('.gx-fix span'),btns=[...Ls.querySelectorAll('.gx-yards button')];let y=0,cur=34,user=false,started=false;
-    function set(v){y=v;const vals=V[v],mx=Math.max(...vals),sum=vals.reduce((a,b)=>a+b,0);
-      bars.forEach((b,i)=>{b.querySelector('.fl').style.width=(vals[i]/13*100)+'%';b.querySelector('b').textContent=vals[i];b.classList.toggle('top',vals[i]===mx)});
-      tween(n,cur,sum,500,x=>String(Math.round(x)));cur=sum;fix.textContent=F[v];btns.forEach((b,i)=>b.classList.toggle('on',i===v))}
-    btns.forEach((b,i)=>b.addEventListener('click',()=>{user=true;set(i)}));
-    fix.textContent=F[0];
-    if(RM)set(0);else run(Ls,()=>{if(!started){started=true;set(0);return 3000}if(!user)set((y+1)%4);return 3000})}
+  const Gr=document.getElementById('gGrid');
+  if(Gr){io&&io.observe(Gr);const box=Gr.querySelector('.gx-ug'),n=Gr.querySelector('.n'),w=Gr.querySelector('.w'),sub=Gr.querySelector('.sub');
+    const kinds=[];for(let i=0;i<64;i++)kinds.push(i<24?'won':i<30?'open':'lost');
+    const COL={won:'#0099FF',open:'#8FD3FF',lost:'#C9D3DE'},R=['Priced out','Too slow','Out of stock','No follow-up'],RC=[13,9,7,5],RCOL=['#0B4F8A','#0077E6','#0099FF','#8FD3FF'];
+    const cells=kinds.map(k=>{const c=document.createElement('i');c.style.background=COL[k];box.appendChild(c);return c});
+    const labs=R.map(r=>{const t=document.createElement('span');t.textContent=r;box.appendChild(t);return t});
+    const order=[...cells.keys()].sort(()=>Math.random()-.5);let mode=0,user=false;
+    function lay(){const W=box.clientWidth,sz=cells[0].offsetWidth||18,gp=Math.round(sz*.35),st=sz+gp;
+      if(!mode){const c8=8,ox=(W-(c8*st-gp))/2;order.forEach((ci,p)=>{const c=cells[ci];c.style.transform=`translate(${ox+(p%c8)*st}px,${20+Math.floor(p/c8)*st}px)`;c.style.opacity=1;c.style.background=COL[kinds[ci]]});labs.forEach(l=>l.style.opacity=0);
+        n.textContent='64';w.textContent='quotes';sub.textContent='Every quote from every yard';return}
+      const cw=W/4;let li=0;const lost=kinds.map((k,i)=>i).filter(i=>kinds[i]==='lost');
+      R.forEach((r,ri)=>{for(let j=0;j<RC[ri];j++){const c=cells[lost[li++]];c.style.transform=`translate(${ri*cw+(cw-(3*st-gp))/2+(j%3)*st}px,${238-sz-Math.floor(j/3)*st}px)`;c.style.background=RCOL[ri]}labs[ri].style.left=(ri*cw+cw/2)+'px';labs[ri].style.opacity=1});
+      cells.forEach((c,i)=>{if(kinds[i]!=='lost')c.style.opacity=0});n.textContent='34';w.textContent='lost';sub.textContent='Sorted by why, so you know what to fix'}
+    function set(v){mode=v;Gr.querySelectorAll('.gx-tog button').forEach(b=>b.classList.toggle('on',+b.dataset.v===v));lay()}
+    Gr.querySelector('.gx-tog').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;user=true;set(+b.dataset.v)});
+    addEventListener('resize',lay);set(0);
+    if(!RM)setInterval(()=>{if(user||!live(Gr))return;set(mode?0:1)},3800)}
 })();
 </script>
 </body>
