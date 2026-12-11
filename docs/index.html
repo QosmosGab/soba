@@ -1033,6 +1033,9 @@ main > .band + section::before{display:block}
 
 /* round 11: example label on each graphic */
 .gx-ex{position:absolute;right:clamp(14px,2vw,24px);bottom:clamp(4px,.7vw,8px);z-index:2;font-size:11.5px;letter-spacing:.02em;color:#8a96a3}
+
+/* phones: tiles box no taller than its content */
+@media (max-width:520px){.gx-ug{height:270px}.gx-ug span{white-space:normal;width:23%;text-align:center;line-height:1.2}}
 </style>
 
 <body>
@@ -1483,12 +1486,12 @@ let ticking=false; addEventListener('scroll',()=>{ if(!ticking){ ticking=true; r
   const Gr=document.getElementById('gGrid');
   if(Gr){io&&io.observe(Gr);const box=Gr.querySelector('.gx-ug'),n=Gr.querySelector('.n'),w=Gr.querySelector('.w'),sub=Gr.querySelector('.sub');
     const kinds=[];for(let i=0;i<64;i++)kinds.push(i<24?'won':i<30?'open':'lost');
-    const COL={won:'#0099FF',open:'#8FD3FF',lost:'#C9D3DE'},R=['Priced out','Too slow','Out of stock','No follow-up'],RC=[13,9,7,5],RCOL=['#0B4F8A','#0077E6','#0099FF','#8FD3FF'];
+    const COL={won:'#0099FF',open:'#8FD3FF',lost:'#C9D3DE'},R=['Priced out','Too slow','Out of stock','No follow\u2011up'],RC=[13,9,7,5],RCOL=['#0B4F8A','#0077E6','#0099FF','#8FD3FF'];
     const cells=kinds.map(k=>{const c=document.createElement('i');c.style.background=COL[k];box.appendChild(c);return c});
     const labs=R.map(r=>{const t=document.createElement('span');t.textContent=r;box.appendChild(t);return t});
     const order=[...cells.keys()].sort(()=>Math.random()-.5);let mode=0,user=false;
     function lay(){const W=box.clientWidth,sz=cells[0].offsetWidth||18,gp=Math.round(sz*.35),st=sz+gp;
-      if(!mode){const c8=8,ox=(W-(c8*st-gp))/2;order.forEach((ci,p)=>{const c=cells[ci];c.style.transform=`translate(${ox+(p%c8)*st}px,${20+Math.floor(p/c8)*st}px)`;c.style.opacity=1;c.style.background=COL[kinds[ci]]});labs.forEach(l=>l.style.opacity=0);
+      if(!mode){const c8=8,ox=(W-(c8*st-gp))/2,oy=Math.max(14,(238-(c8*st-gp))/2);order.forEach((ci,p)=>{const c=cells[ci];c.style.transform=`translate(${ox+(p%c8)*st}px,${oy+Math.floor(p/c8)*st}px)`;c.style.opacity=1;c.style.background=COL[kinds[ci]]});labs.forEach(l=>l.style.opacity=0);
         n.textContent='64';w.textContent='quotes';sub.textContent='Every quote from every yard';return}
       const cw=W/4;let li=0;const lost=kinds.map((k,i)=>i).filter(i=>kinds[i]==='lost');
       R.forEach((r,ri)=>{for(let j=0;j<RC[ri];j++){const c=cells[lost[li++]];c.style.transform=`translate(${ri*cw+(cw-(3*st-gp))/2+(j%3)*st}px,${238-sz-Math.floor(j/3)*st}px)`;c.style.background=RCOL[ri]}labs[ri].style.left=(ri*cw+cw/2)+'px';labs[ri].style.opacity=1});
