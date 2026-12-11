@@ -1013,6 +1013,23 @@ main > .band + section::before,main > #setup + section::before{display:none}
 .band-cols .rail i{background:linear-gradient(90deg,transparent,rgba(255,255,255,.5),#fff,transparent)}
 @media (max-width:700px){.band-cols .rail i{background:linear-gradient(180deg,transparent,rgba(255,255,255,.5),#fff,transparent)}}
 .gx-cq{margin-top:4px}
+
+/* round 10: What we do on white */
+.band{--deep:#fff;background:var(--bg);color:var(--ink);margin:0 calc(var(--rx) + 1px);border-radius:0}
+.band .kick{background:var(--surface);border-color:var(--line);color:var(--muted)}
+.band .kick::before{background:#0099FF}
+.band-head h2{color:var(--ink)}
+.band-head .lede{color:var(--muted)}
+.bc{color:var(--ink)}
+.bc + .bc{border-left-color:var(--line)}
+.bc .node{background:#fff;border-color:var(--ink);box-shadow:0 0 0 6px rgba(0,153,255,.12)}
+.bc small{color:var(--muted)}
+.bc p{color:var(--ink-2)}
+.bc .go{color:var(--ink)}
+.band-cols .rail{background:var(--line)}
+.band-cols .rail i{background:linear-gradient(90deg,transparent,#8FD3FF,#0099FF,transparent)}
+main > .band + section::before{display:block}
+@media (max-width:700px){.band{margin:0}.band-cols .rail i{background:linear-gradient(180deg,transparent,#8FD3FF,#0099FF,transparent)}}
 </style>
 
 <body>
