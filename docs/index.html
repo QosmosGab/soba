@@ -61,7 +61,10 @@ main > section + section::before{content:"";position:absolute;top:0;left:var(--r
 @media (max-width:700px){:root{--rx:8px}}
 .nav{display:flex;align-items:center;justify-content:space-between;gap:16px;height:64px}
 .logo{display:flex;align-items:center;gap:9px;font-family:var(--display);font-weight:600;font-size:21px;letter-spacing:-.03em;color:var(--ink);text-decoration:none}
-.wordmark{display:inline-flex;align-items:center;gap:7px;height:24px;font-family:"Quicksand",var(--display);font-weight:700;font-size:24px;letter-spacing:-.01em;line-height:1;color:currentColor}.wordmark .clover{width:22px;height:22px;flex:none;margin-top:-1px}.wordmark span{transform:translateY(-1px)}
+.logo .soba-mark{display:block;width:27px;height:27px;flex:none}
+footer .soba-mark{filter:brightness(0) invert(1)}
+.logo .soba-name{font:700 27px/1 Quicksand,Inter,sans-serif;letter-spacing:-.04em}
+@media (max-width:600px){header .logo{gap:4px}header .logo .soba-mark{width:22px;height:22px}header .logo .soba-name{font-size:22px}}
 .links{display:flex;gap:28px;font-size:14.5px}
 .links a{color:var(--muted);text-decoration:none;transition:color .2s}.links a:hover{color:var(--ink)}
 
@@ -773,13 +776,24 @@ a.fs:hover{transform:translateY(-3px)}
 }
 @media (min-width:701px) and (max-width:1200px){.trades{gap:7px}.tr{font-size:13.5px;padding:8px 12px}}
 @media (min-width:701px) and (max-width:899px){.trades{flex-wrap:nowrap;overflow-x:auto;justify-content:flex-start;padding-bottom:4px;scrollbar-width:none;-webkit-mask-image:linear-gradient(to right,#000 88%,transparent);mask-image:linear-gradient(to right,#000 88%,transparent)}.trades::-webkit-scrollbar{display:none}.tr{flex:none}}
+
+/* built-for band under the hero */
+section.built{padding-block:36px 8px}
+.built p{max-width:820px;margin:0 auto 22px;text-align:center;color:var(--ink-2);font-size:19px;line-height:1.5;letter-spacing:-.01em;text-wrap:balance}
+.built-row{display:flex;flex-wrap:wrap;justify-content:center;gap:10px}
+.built a{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);border-radius:999px;background:var(--surface);padding:9px 16px 9px 12px;color:var(--ink);text-decoration:none;font-size:15px;font-weight:500;letter-spacing:-.02em;transition:border-color .2s,background .2s}
+.built a:hover{border-color:var(--steel);background:var(--stage)}
+.built a:nth-child(-n+2){background:var(--ink);border-color:var(--ink);color:var(--on-ink)}
+.built svg{width:19px;height:19px;flex:none;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+@media (min-width:1201px){.trades{gap:8px}.trades .tr{font-size:15px;padding:10px 14px}}
+@media (max-width:600px){section.built{padding-block:28px 0}.built p{font-size:15px}.built-row{gap:7px}.built a{font-size:13.5px;padding:7px 12px 7px 9px;min-height:36px}.built svg{width:16px;height:16px}}
 </style>
 
 <body>
 <div class="frame">
 <header>
   <div class="wrap nav">
-    <a class="logo" href="#top" aria-label="Soba home"><span class="wordmark" role="img" aria-label="Soba"><svg class="clover" viewBox="0 0 64 64" aria-hidden="true"><g transform="translate(32 37)" fill="none" stroke="currentColor" stroke-width="6.5" stroke-linejoin="round"><path d="M0 0 Q-15 -11 0 -27 Q15 -11 0 0 Z"/><path d="M0 0 Q-15 -11 0 -27 Q15 -11 0 0 Z" transform="rotate(120)"/><path d="M0 0 Q-15 -11 0 -27 Q15 -11 0 0 Z" transform="rotate(240)"/></g></svg><span>soba</span></span></a>
+    <a class="logo" href="#top" aria-label="Soba home"><img class="soba-mark" src="assets/soba-mark.svg" width="27" height="27" alt=""><span class="soba-name">soba</span></a>
     <nav class="links" aria-label="Main">
       <a href="#product">What we do</a><a href="#find">Features</a><a href="#who">Who it's for</a><a href="#setup">Setup</a>
     </nav>
@@ -804,6 +818,14 @@ a.fs:hover{transform:translateY(-3px)}
       <div class="btns in4"><a class="btn btn-ink" href="contact.html#book">Book a demo</a><a class="btn btn-line" href="contact.html">Contact us</a></div>
     </div>
     <div class="hero-img" id="heroImg"><picture><source type="image/avif" srcset="assets/hero-reps-800.avif 800w, assets/hero-reps-1200.avif 1200w, assets/hero-reps-1440.avif 1440w, assets/hero-reps-1792.avif 1792w" sizes="100vw"><img src="assets/hero-reps-1792.webp" srcset="assets/hero-reps-800.webp 800w, assets/hero-reps-1200.webp 1200w, assets/hero-reps-1440.webp 1440w, assets/hero-reps-1792.webp 1792w" sizes="100vw" width="1792" height="768" alt="Illustration of field sales reps at work: one checks a tablet by his pickup next to an equipment rental yard, another shakes hands with a contractor at a new jobsite, with a lumber yard and a warehouse with a forklift behind them" fetchpriority="high"></picture></div>
+  </section>
+
+  <!-- BUILT FOR -->
+  <section class="built" aria-label="Who Soba is built for">
+    <div class="wrap">
+      <p>Built for lumberyards, LBM dealers and equipment rental, and the suppliers who sell to the same contractors.</p>
+      <div class="built-row"><a href="#who" data-go="lbm"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10.5L12 3l9 7.5"/><path d="M5 9v11h14V9M9 20v-6h6v6"/></svg>Lumberyards and LBM dealers</a><a href="#who" data-go="rent"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h11v9H3zM14 10h4l3 3v3h-7"/><circle cx="7" cy="17.5" r="2"/><circle cx="17" cy="17.5" r="2"/></svg>Equipment rental</a><a href="#who" data-go="dealer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 19h13"/><rect x="3" y="12" width="9" height="5" rx="1"/><path d="M5 12V9h4l2 3"/><path d="M12 13l4-7 5 3-2 4"/><path d="M19 13v3"/></svg>Equipment dealers</a><a href="#who" data-go="win"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="1"/><path d="M12 3v18M5 12h14"/></svg>Windows and doors</a><a href="#who" data-go="truss"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 18h20L12 6z"/><path d="M7 18l5-12 5 12M12 6v12"/></svg>Trusses and wall panels</a><a href="#who" data-go="whole"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21V9l9-5 9 5v12"/><path d="M7 21v-8h10v8M7 17h10"/></svg>Building products wholesalers</a><a href="#who" data-go="spec"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12l9-7 9 7"/><path d="M6 10v10h12V10"/><path d="M6 14h12M6 17h12"/></svg>Roofing, drywall and siding supply</a></div>
+    </div>
   </section>
 
   <!-- WHAT WE DO -->
@@ -986,12 +1008,16 @@ a.fs:hover{transform:translateY(-3px)}
       <div class="sec-left">
         <span class="kick">Who it's for</span>
         <h2>Built for sales teams that go out and win new accounts.</h2>
-        <p class="lede">For lumberyards, LBM dealers, equipment rental companies and equipment dealers. Whether your reps drive a territory or work the phones from the yard, Soba gives every one of them more to sell.</p>
+        <p class="lede">For lumberyards, LBM dealers, equipment rental and equipment dealers, plus the suppliers who sell to the same contractors. Whether your reps drive a territory or work the phones from the yard, Soba gives every one of them more to sell.</p>
       </div>
       <div class="trades" role="tablist" aria-label="Industries" id="trades">
-        <button class="tr on" role="tab" aria-selected="true" aria-controls="tp" data-t="lbm" id="t-lbm">Lumber and building materials</button>
+        <button class="tr on" role="tab" aria-selected="true" aria-controls="tp" data-t="lbm" id="t-lbm">Lumber and LBM</button>
         <button class="tr" role="tab" aria-selected="false" aria-controls="tp" data-t="rent" id="t-rent">Equipment rental</button>
         <button class="tr" role="tab" aria-selected="false" aria-controls="tp" data-t="dealer" id="t-dealer">Equipment dealers</button>
+        <button class="tr" role="tab" aria-selected="false" aria-controls="tp" data-t="win" id="t-win">Windows and doors</button>
+        <button class="tr" role="tab" aria-selected="false" aria-controls="tp" data-t="truss" id="t-truss">Trusses and panels</button>
+        <button class="tr" role="tab" aria-selected="false" aria-controls="tp" data-t="whole" id="t-whole">Wholesalers</button>
+        <button class="tr" role="tab" aria-selected="false" aria-controls="tp" data-t="spec" id="t-spec">Roofing and drywall</button>
       </div>
       <div class="tpanel" id="tp" role="tabpanel" aria-labelledby="t-lbm">
         <div class="tp-art" id="tp-art"></div>
@@ -1037,13 +1063,13 @@ a.fs:hover{transform:translateY(-3px)}
   <div class="wrap">
     <div class="foot">
       <div>
-        <a class="logo" href="#top" aria-label="Soba home"><span class="wordmark" role="img" aria-label="Soba"><svg class="clover" viewBox="0 0 64 64" aria-hidden="true"><g transform="translate(32 37)" fill="none" stroke="currentColor" stroke-width="6.5" stroke-linejoin="round"><path d="M0 0 Q-15 -11 0 -27 Q15 -11 0 0 Z"/><path d="M0 0 Q-15 -11 0 -27 Q15 -11 0 0 Z" transform="rotate(120)"/><path d="M0 0 Q-15 -11 0 -27 Q15 -11 0 0 Z" transform="rotate(240)"/></g></svg><span>soba</span></span></a>
+        <a class="logo" href="#top" aria-label="Soba home"><img class="soba-mark" src="assets/soba-mark.svg" width="27" height="27" alt=""><span class="soba-name">soba</span></a>
         <p class="tag">Supercharge your field sales team</p>
         <div class="contact"><a href="mailto:trustin@usesoba.com" aria-label="Email trustin@usesoba.com"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.7"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg></a><a href="contact.html#book" aria-label="Book a demo"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.7"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M3 9h18M8 2v4M16 2v4"/></svg></a></div>
       </div>
       <div><h6>Product</h6><ul><li><a href="#product">What we do</a></li><li><a href="#find">Features</a></li><li><a href="#who">Who it's for</a></li><li><a href="#setup">Setup</a></li></ul></div>
       <div><h6>Company</h6><ul><li><a href="contact.html#book">Book a demo</a></li><li><a href="contact.html">Contact us</a></li></ul></div>
-      <div><h6>Legal</h6><ul><li><a href="terms.html">Terms</a></li><li><a href="privacy.html">Privacy</a></li></ul></div>
+      <div><h6>Legal</h6><ul><li><a href="terms.html">Terms</a></li><li><a href="privacy.html">Privacy</a></li><li><a href="messaging.html">Messaging</a></li></ul></div>
     </div>
     <p class="legal">© 2026 Project Peach Inc., doing business as Soba AI</p>
   </div>
@@ -1104,15 +1130,23 @@ let ticking=false; addEventListener('scroll',()=>{ if(!ticking){ ticking=true; r
 /* who it's for: trade tabs, one icon tile per trade */
 (function(){
   const ICON={
-    rent:'<path d="M3 7h11v9H3zM14 10h4l3 3v3h-7"/><circle cx="7" cy="17.5" r="2"/><circle cx="17" cy="17.5" r="2"/>',
     lbm:'<path d="M3 10.5L12 3l9 7.5"/><path d="M5 9v11h14V9M9 20v-6h6v6"/>',
-    dealer:'<path d="M3 18V9h6l3 5v4"/><path d="M12 14h4M16 4v14h5"/><circle cx="5.5" cy="19" r="2"/><circle cx="11" cy="19" r="2"/>'
+    rent:'<path d="M3 7h11v9H3zM14 10h4l3 3v3h-7"/><circle cx="7" cy="17.5" r="2"/><circle cx="17" cy="17.5" r="2"/>',
+    dealer:'<path d="M2 19h13"/><rect x="3" y="12" width="9" height="5" rx="1"/><path d="M5 12V9h4l2 3"/><path d="M12 13l4-7 5 3-2 4"/><path d="M19 13v3"/>',
+    win:'<rect x="5" y="3" width="14" height="18" rx="1"/><path d="M12 3v18M5 12h14"/>',
+    truss:'<path d="M2 18h20L12 6z"/><path d="M7 18l5-12 5 12M12 6v12"/>',
+    whole:'<path d="M3 21V9l9-5 9 5v12"/><path d="M7 21v-8h10v8M7 17h10"/>',
+    spec:'<path d="M3 12l9-7 9 7"/><path d="M6 10v10h12V10"/><path d="M6 14h12M6 17h12"/>'
   };
-  const BG={lbm:['#f8c8a4','#c8703c'],rent:['#8FD3FF','#0099FF'],dealer:['#ffd76a','#f2a20c']};
+  const BG={lbm:['#f8c8a4','#c8703c'],rent:['#8FD3FF','#0099FF'],dealer:['#ffd76a','#f2a20c'],win:['#c9e8f2','#3a8fb0'],truss:['#f3dcb0','#b9853c'],whole:['#d6dde6','#5b6b7e'],spec:['#f6b9a8','#c4563a']};
   const T={
     lbm:['Lumber and building materials','Lumberyards, LBM dealers, roofing, siding, millwork and masonry suppliers.','Reach the builder the day the permit is issued.',[['New permits, every morning','Builders and remodelers starting work near your yard, with the person to call.'],['Takeoffs and quotes the same day','Material lists priced from your price book and sent while the builder is still deciding.'],['Keep builders from drifting','Spot when a builder starts buying elsewhere, and get a rep there first.']]],
     rent:['Equipment rental','Independent rental companies, general and specialty.','Be on the jobsite before the equipment shows up.',[['Every new jobsite in your territory','Permits and projects, with the superintendent to call.'],['Routes that hit the right sites','New jobs, open quotes and old customers on one route.'],['Win back quiet accounts','Contractors who stopped renting, called before a competitor gets them.']]],
-    dealer:['Equipment dealers','Construction, compact, ag and forklift dealers.','Know who needs a machine before they start shopping.',[['New fleets and jobsites','New contractors, farms and warehouses in your territory, with the owner to call.'],['Sell service, parts and warranties','Service plans and parts for every machine you have in the field.'],['Turn rentals into sales','Long rentals and aging fleets flagged as buyers.']]]
+    dealer:['Equipment dealers','Construction, compact, ag and forklift dealers.','Know who needs a machine before they start shopping.',[['New fleets and jobsites','New contractors, farms and warehouses in your territory, with the owner to call.'],['Sell service, parts and warranties','Service plans and parts for every machine you have in the field.'],['Turn rentals into sales','Long rentals and aging fleets flagged as buyers.']]],
+    win:['Windows and doors','Window, door and millwork dealers and distributors.','Get specified before the framing goes up.',[['New homes and remodels','Permits and plans in your territory, with the builder or remodeler to call.'],['Packages quoted from the plans','Window and door packages priced from your catalog and sent the same day.'],['Follow up through the build','Lead times, delivery dates and the next job, tracked for every builder.']]],
+    truss:['Trusses and wall panels','Truss, wall panel and building component manufacturers.','Win the package before the foundation is poured.',[['New subdivisions and permits','New lots and phases, with the builder and framer to call.'],['Bids out fast','Plans in, quotes out, followed up until they are signed.'],['Catch the next phase','Repeat builders flagged the moment a new phase is permitted.']]],
+    whole:['Building products wholesalers','Two-step distributors selling to lumberyards and dealers.','Open new dealers, not just new orders.',[['Every yard in your territory','Dealers that don\'t carry your lines yet, with the buyer to call.'],['More lines into every dealer','What each dealer could add, based on what they already buy.'],['Dealers going quiet','Flagged before a competing line takes the shelf.']]],
+    spec:['Roofing, drywall and siding supply','Roofing, drywall, insulation and siding distributors.','Reach the contractor before the job is bid.',[['New jobs from permits','Reroofs, new builds and remodels, with the contractor to call.'],['Jobsite deliveries, quoted fast','Material lists priced and delivery booked in one reply.'],['Win back quiet contractors','Crews who stopped ordering, called before a competitor gets them.']]]
   };
   const box=$('#trades'); if(!box) return;
   const esc=t=>String(t).replace(/&/g,'&amp;').replace(/</g,'&lt;');
@@ -1128,6 +1162,7 @@ let ticking=false; addEventListener('scroll',()=>{ if(!ticking){ ticking=true; r
   btns.forEach((b,i)=>{ b.addEventListener('click',()=>set(b.dataset.t));
     b.addEventListener('keydown',e=>{ let j=null; if(e.key==='ArrowRight') j=(i+1)%btns.length; if(e.key==='ArrowLeft') j=(i-1+btns.length)%btns.length; if(j!==null){ e.preventDefault(); btns[j].focus(); set(btns[j].dataset.t); } }); });
   set('lbm');
+  $$('[data-go]').forEach(a=>a.addEventListener('click',()=>set(a.dataset.go)));
 })();
 
 /* pause looping animations while off screen */

@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Contact | Soba</title>
 <meta name="description" content="Tell us about your sales team and where you want more customers. We reply within one business day.">
-<link rel="canonical" href="https://usesoba.com/contact.html">
+<link rel="canonical" href="https://usesoba.com/contact">
 <meta name="robots" content="index, follow">
 <meta name="theme-color" content="#ffffff">
 <meta property="og:type" content="website">
@@ -57,7 +57,10 @@ main > section + section::before{content:"";position:absolute;top:0;left:var(--r
 @media (max-width:700px){:root{--rx:8px}}
 .nav{display:flex;align-items:center;justify-content:space-between;gap:16px;height:64px}
 .logo{display:flex;align-items:center;gap:9px;font-family:var(--display);font-weight:600;font-size:21px;letter-spacing:-.03em;color:var(--ink);text-decoration:none}
-.wordmark{display:inline-flex;align-items:center;gap:7px;height:24px;font-family:"Quicksand",var(--display);font-weight:700;font-size:24px;letter-spacing:-.01em;line-height:1;color:currentColor}.wordmark .clover{width:22px;height:22px;flex:none;margin-top:-1px}.wordmark span{transform:translateY(-1px)}
+.logo .soba-mark{display:block;width:27px;height:27px;flex:none}
+footer .soba-mark{filter:brightness(0) invert(1)}
+.logo .soba-name{font:700 27px/1 Quicksand,Inter,sans-serif;letter-spacing:-.04em}
+@media (max-width:600px){header .logo{gap:4px}header .logo .soba-mark{width:22px;height:22px}header .logo .soba-name{font-size:22px}}
 .links{display:flex;gap:28px;font-size:14.5px}
 .links a{color:var(--muted);text-decoration:none;transition:color .2s}.links a:hover{color:var(--ink)}
 
@@ -309,7 +312,7 @@ main > .sub-hero + section::before{display:none}
 <div class="frame">
 <header>
   <div class="wrap nav">
-    <a class="logo" href="index.html" aria-label="Soba home"><span class="wordmark" role="img" aria-label="Soba"><svg class="clover" viewBox="0 0 64 64" aria-hidden="true"><g transform="translate(32 37)" fill="none" stroke="currentColor" stroke-width="6.5" stroke-linejoin="round"><path d="M0 0 Q-15 -11 0 -27 Q15 -11 0 0 Z"/><path d="M0 0 Q-15 -11 0 -27 Q15 -11 0 0 Z" transform="rotate(120)"/><path d="M0 0 Q-15 -11 0 -27 Q15 -11 0 0 Z" transform="rotate(240)"/></g></svg><span>soba</span></span></a>
+    <a class="logo" href="index.html" aria-label="Soba home"><img class="soba-mark" src="assets/soba-mark.svg" width="27" height="27" alt=""><span class="soba-name">soba</span></a>
     <nav class="links" aria-label="Main">
       <a href="index.html#product">What we do</a><a href="index.html#find">Features</a><a href="index.html#who">Who it's for</a><a href="index.html#setup">Setup</a>
     </nav>
@@ -341,7 +344,7 @@ main > .sub-hero + section::before{display:none}
         </div>
         <div class="fld"><label for="f-company">Company</label><input id="f-company" type="text" autocomplete="organization"></div>
         <div class="two">
-          <div class="fld"><label for="f-type">Your industry</label><select id="f-type"><option value="">Select…</option><option>Lumber and building materials</option><option>Equipment rental</option><option>Equipment dealer</option><option>Other</option></select></div>
+          <div class="fld"><label for="f-type">Your industry</label><select id="f-type"><option value="">Select…</option><option>Lumber and building materials</option><option>Equipment rental</option><option>Equipment dealer</option><option>Windows and doors</option><option>Trusses and wall panels</option><option>Building products wholesale</option><option>Roofing, drywall and siding supply</option><option>Other</option></select></div>
           <div class="fld"><label for="f-time">Where do you want help?</label><select id="f-time"><option value="">Select…</option><option>Finding new accounts</option><option>Planning drive-bys</option><option>Cold outreach and follow-up</option><option>Winning back past customers</option><option>Paperwork and credit applications</option><option>Something else</option></select></div>
         </div>
         <div class="fld"><label for="f-msg">Message</label><textarea id="f-msg"></textarea></div>
@@ -360,7 +363,7 @@ main > .sub-hero + section::before{display:none}
     <div class="wrap">
       <div class="center"><h2>You might find your answer here.</h2><p class="lede">Everything you need to know before reaching out.</p></div>
       <div class="qa">
-        <details><summary>Who is Soba for?<i aria-hidden="true"></i></summary><p>Field sales teams at lumberyards and LBM dealers, equipment rental companies, and construction, ag and forklift dealers. If your reps drive a territory and get paid to find new accounts, it’s built for you.</p></details>
+        <details><summary>Who is Soba for?<i aria-hidden="true"></i></summary><p>Field sales teams at lumberyards and LBM dealers, equipment rental companies, and construction, ag and forklift dealers, plus the suppliers who sell to the same contractors: window and door dealers, truss and wall panel makers, building products wholesalers, and roofing, drywall and siding distributors. If your reps drive a territory and get paid to find new accounts, it’s built for you.</p></details>
         <details><summary>Do we need a CRM?<i aria-hidden="true"></i></summary><p>No. Soba works from your email and phone, and from your spreadsheets or business system if you have one. Nothing to install.</p></details>
         <details><summary>Will it send anything without us?<i aria-hidden="true"></i></summary><p>No. Soba drafts the texts, emails and quotes. Your reps approve what goes out, inside the rules you set.</p></details>
         <details><summary>How long does setup take?<i aria-hidden="true"></i></summary><p>Minutes. There’s no new app to install or learn. You connect email and phone in one click, tell us your territory and what you sell, and your reps start texting Soba right away.</p></details>
@@ -374,13 +377,13 @@ main > .sub-hero + section::before{display:none}
   <div class="wrap">
     <div class="foot">
       <div>
-        <a class="logo" href="index.html" aria-label="Soba home"><span class="wordmark" role="img" aria-label="Soba"><svg class="clover" viewBox="0 0 64 64" aria-hidden="true"><g transform="translate(32 37)" fill="none" stroke="currentColor" stroke-width="6.5" stroke-linejoin="round"><path d="M0 0 Q-15 -11 0 -27 Q15 -11 0 0 Z"/><path d="M0 0 Q-15 -11 0 -27 Q15 -11 0 0 Z" transform="rotate(120)"/><path d="M0 0 Q-15 -11 0 -27 Q15 -11 0 0 Z" transform="rotate(240)"/></g></svg><span>soba</span></span></a>
+        <a class="logo" href="index.html" aria-label="Soba home"><img class="soba-mark" src="assets/soba-mark.svg" width="27" height="27" alt=""><span class="soba-name">soba</span></a>
         <p class="tag">Supercharge your field sales team</p>
         <div class="contact"><a href="mailto:trustin@usesoba.com" aria-label="Email trustin@usesoba.com"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.7"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg></a><a href="#book" aria-label="Book a demo"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.7"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M3 9h18M8 2v4M16 2v4"/></svg></a></div>
       </div>
       <div><h6>Product</h6><ul><li><a href="index.html#product">What we do</a></li><li><a href="index.html#find">Features</a></li><li><a href="index.html#who">Who it's for</a></li><li><a href="index.html#setup">Setup</a></li></ul></div>
       <div><h6>Company</h6><ul><li><a href="#book">Book a demo</a></li><li><a href="contact.html">Contact us</a></li></ul></div>
-      <div><h6>Legal</h6><ul><li><a href="terms.html">Terms</a></li><li><a href="privacy.html">Privacy</a></li></ul></div>
+      <div><h6>Legal</h6><ul><li><a href="terms.html">Terms</a></li><li><a href="privacy.html">Privacy</a></li><li><a href="messaging.html">Messaging</a></li></ul></div>
     </div>
     <p class="legal">© 2026 Project Peach Inc., doing business as Soba AI</p>
   </div>
