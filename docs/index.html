@@ -727,7 +727,7 @@ a.fs:hover{transform:translateY(-3px)}
 /* ---------- round 3 ---------- */
 /* hero: less white between the buttons and the picture */
 .hero > .wrap{padding-top:clamp(28px,7vh,84px);padding-bottom:0}
-.hero-img{margin-top:clamp(-150px,-9vw,-36px)}
+.hero-img{margin-top:clamp(-80px,-4.5vw,-8px)}
 @media (max-width:700px){.hero-img{margin-top:-36px;height:280px}}
 /* what we do: centered header, larger flow with titles only */
 .sec-center{text-align:center;max-width:800px;margin:0 auto}
@@ -816,6 +816,53 @@ a.fs:hover{transform:translateY(-3px)}
 .doc .fld2.tot{border-top:1px solid var(--line)}
 .doc .fld2.tot > span{color:var(--ink);font-weight:600}
 .doc .fld2.tot .tv{font-size:15px}
+
+/* what we do: blue band, four columns on one rail */
+.band{--deep:#0857D6;background:var(--deep);color:#fff;margin-inline:calc(var(--rx) + 1px);padding-block:clamp(72px,8vw,112px);position:relative;overflow:hidden;isolation:isolate}
+.band::before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(60% 80% at 85% 0%,rgba(0,153,255,.55),transparent 70%),radial-gradient(50% 70% at 0% 100%,rgba(143,211,255,.22),transparent 70%)}
+.band .kick{background:rgba(255,255,255,.12);border-color:rgba(255,255,255,.28);color:#fff}
+.band .kick::before{background:#8FD3FF}
+.band-head{max-width:820px}
+.band-head h2{margin-top:18px;font-size:clamp(38px,5vw,64px);line-height:1.04;color:#fff}
+.band-head .lede{margin-top:18px;color:#d3e8ff;max-width:60ch}
+.band-cols{position:relative;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin-top:72px}
+.band-cols .rail{position:absolute;left:0;right:0;top:7px;height:2px;background:rgba(255,255,255,.22);overflow:hidden}
+.band-cols .rail i{position:absolute;top:0;left:-30%;width:30%;height:100%;background:linear-gradient(90deg,transparent,#8FD3FF,#fff,transparent);animation:railrun 4.5s linear infinite}
+@keyframes railrun{to{left:100%}}
+.bc{position:relative;display:flex;flex-direction:column;gap:10px;padding:40px 28px 8px 0;color:#fff;text-decoration:none}
+.bc + .bc{padding-left:28px;border-left:1px solid rgba(255,255,255,.18)}
+.bc .node{position:absolute;top:0;left:0;width:16px;height:16px;border-radius:50%;background:var(--deep);border:2px solid #fff;box-shadow:0 0 0 6px rgba(143,211,255,.18)}
+.bc + .bc .node{left:-8px}
+.bc small{font-size:14px;color:#a9d6ff;letter-spacing:-.01em}
+.bc h3{font-size:clamp(20px,1.75vw,25px);white-space:nowrap;font-weight:600;letter-spacing:-.04em;line-height:1.1;margin:0}
+.bc p{margin:0;font-size:17px;line-height:1.4;color:#e4f1ff;letter-spacing:-.01em;min-height:2.8em}
+.bc .live{margin-top:14px;display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:13.5px;color:#d3e8ff;padding:10px 12px;border-radius:12px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.16);opacity:0;transform:translateY(8px);animation:livein .6s cubic-bezier(.22,.61,.36,1) forwards;animation-delay:calc(.6s + var(--d) * .9s);animation-play-state:paused}
+.band.in .bc .live{animation-play-state:running}
+.bc .live i{width:8px;height:8px;border-radius:50%;background:#4ade80;box-shadow:0 0 0 0 rgba(74,222,128,.6);animation:dotping 2s ease-out infinite}
+.bc .live b{color:#fff;font-weight:600}
+@keyframes livein{to{opacity:1;transform:none}}
+@keyframes dotping{0%{box-shadow:0 0 0 0 rgba(74,222,128,.6)}80%,100%{box-shadow:0 0 0 8px rgba(74,222,128,0)}}
+.bc .go{margin-top:12px;display:inline-flex;align-items:center;gap:6px;font-size:14.5px;font-weight:600;color:#fff;opacity:.8;transition:opacity .2s,gap .2s}
+.bc .go svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.bc:hover .go{opacity:1;gap:10px}
+.bc:hover h3{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:5px}
+@media (max-width:1080px){.band-cols{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:40px}.bc:nth-child(4){padding-left:0;border-left:0}.bc:nth-child(4) .node{left:0}}
+@media (max-width:700px){
+  .band{margin-inline:0;padding-block:56px}
+  .band-cols{grid-template-columns:1fr;row-gap:0;margin-top:40px;padding-left:26px}
+  .band-cols .rail{top:0;bottom:0;left:7px;right:auto;width:2px;height:auto}
+  .band-cols .rail i{left:0;top:-30%;width:100%;height:30%;background:linear-gradient(180deg,transparent,#8FD3FF,#fff,transparent);animation-name:railrun-v}
+  .bc,.bc + .bc,.bc:nth-child(4){padding:0 0 32px;border-left:0}
+  .bc .node,.bc + .bc .node,.bc:nth-child(4) .node{left:-27px;top:4px}
+  .bc p{min-height:0}
+}
+@keyframes railrun-v{to{top:100%}}
+@media (prefers-reduced-motion:reduce){.band-cols .rail i{animation:none;display:none}.bc .live{animation:none;opacity:1;transform:none}.bc .live i{animation:none}}
+/* blue accents */
+.feats li::before{background-color:var(--ai);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230077E6' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E")}
+.fsec .kick{color:var(--ai-ink);background:var(--ai);border-color:#cfe8ff}
+#setup{background:linear-gradient(180deg,#f2f9ff,#e6f3ff);margin-inline:calc(var(--rx) + 1px)}
+@media (max-width:700px){#setup{margin-inline:0}}
 </style>
 
 <body>
@@ -850,18 +897,47 @@ a.fs:hover{transform:translateY(-3px)}
   </section>
 
   <!-- WHAT WE DO -->
-  <section id="product">
+  <section id="product" class="band">
     <div class="wrap">
-      <div class="sec-center">
+      <div class="band-head">
         <span class="kick">What we do</span>
         <h2>AI for your whole sales team.</h2>
         <p class="lede">From the counter to the truck to the manager's desk, Soba quotes, follows up, finds new jobs and keeps the records, so your people spend the day selling. All for the price of a small subscription.</p>
       </div>
-      <div class="p4" aria-label="The four parts of Soba">
-        <a href="#inside"><span class="fi"><svg viewBox="0 0 24 24"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M8 13h8M8 17h5"/></svg></span><h3>Inside sales</h3><p>Every quote out the same day</p><small>Sales coordinators, counter staff and estimators</small></a>
-        <a href="#field"><span class="fi"><svg viewBox="0 0 24 24"><path d="M12 21s-7-6.1-7-11.5A7 7 0 0 1 19 9.5C19 14.9 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg></span><h3>Field sales</h3><p>First to every new job</p><small>Outside reps and specialists</small></a>
-        <a href="#team"><span class="fi"><svg viewBox="0 0 24 24"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></svg></span><h3>Team productivity</h3><p>Less admin, more time selling</p><small>Every rep</small></a>
-        <a href="#command"><span class="fi"><svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></span><h3>Command center</h3><p>Every quote, rep and yard in one view</p><small>Sales managers and owners</small></a>
+      <div class="band-cols" aria-label="The four parts of Soba">
+        <span class="rail" aria-hidden="true"><i></i></span>
+        <a class="bc" href="#inside" style="--d:0">
+          <span class="node" aria-hidden="true"></span>
+          <small>The counter and estimators</small>
+          <h3>Inside sales</h3>
+          <p>Every quote out the same day.</p>
+          <span class="live"><i></i><b>Quote ready</b> Lot 22 · Hillside Homes · $29,830</span>
+          <span class="go">See inside sales <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+        </a>
+        <a class="bc" href="#field" style="--d:1">
+          <span class="node" aria-hidden="true"></span>
+          <small>Outside reps</small>
+          <h3>Field sales</h3>
+          <p>First to every new job.</p>
+          <span class="live"><i></i><b>New permit</b> 14 Elm St · intro drafted</span>
+          <span class="go">See field sales <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+        </a>
+        <a class="bc" href="#team" style="--d:2">
+          <span class="node" aria-hidden="true"></span>
+          <small>Every rep</small>
+          <h3>Team productivity</h3>
+          <p>Less admin, more time selling.</p>
+          <span class="live"><i></i><b>Day planned</b> 6 stops · 41 miles</span>
+          <span class="go">See team productivity <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+        </a>
+        <a class="bc" href="#command" style="--d:3">
+          <span class="node" aria-hidden="true"></span>
+          <small>Managers and owners</small>
+          <h3>Command center</h3>
+          <p>Every quote, rep and yard in one view.</p>
+          <span class="live"><i></i><b>Lost quotes</b> 38% priced out · see why</span>
+          <span class="go">See command center <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+        </a>
       </div>
     </div>
   </section>
@@ -1018,7 +1094,7 @@ a.fs:hover{transform:translateY(-3px)}
   <!-- CTA -->
   <section class="cta" id="demo">
       <div class="cta-box">
-        <h2>Let's put more new accounts on the board.</h2>
+        <h2>Let's put more revenue on the books.</h2>
         <div class="btns"><a class="btn btn-ink" href="contact.html#book">Book a demo</a><a class="btn btn-line" href="contact.html">Ask a question</a></div>
         <div class="bgimg"><picture><source type="image/avif" srcset="assets/cta-yard-800.avif 800w, assets/cta-yard-1200.avif 1200w, assets/cta-yard-1920.avif 1920w" sizes="100vw"><img src="assets/cta-yard-1920.webp" srcset="assets/cta-yard-800.webp 800w, assets/cta-yard-1200.webp 1200w, assets/cta-yard-1920.webp 1920w" sizes="100vw" width="1920" height="640" alt="Illustration of an equipment and building supply yard at dusk, with a sales rep walking to his pickup truck" loading="lazy" decoding="async"></picture></div>
       </div>
@@ -1178,6 +1254,14 @@ let ticking=false; addEventListener('scroll',()=>{ if(!ticking){ ticking=true; r
   const io=new IntersectionObserver(es=>es.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } }),{threshold:.12});
   targets.forEach((t,i)=>{ if(t.getBoundingClientRect().top>innerHeight){ t.classList.add('rv'); t.style.transitionDelay=(t.classList.contains('pillar')?(i%3)*.08:0)+'s'; io.observe(t); } });
 })();
+})();
+
+/* blue band: start the live chips when it comes into view */
+(function(){
+  const b=document.querySelector('.band'); if(!b) return;
+  if(!('IntersectionObserver' in window)){ b.classList.add('in'); return; }
+  const io=new IntersectionObserver(es=>es.forEach(e=>{ if(e.isIntersecting){ b.classList.add('in'); io.disconnect(); } }),{threshold:.3});
+  io.observe(b);
 })();
 </script>
 </body>
