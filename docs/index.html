@@ -861,8 +861,49 @@ a.fs:hover{transform:translateY(-3px)}
 /* blue accents */
 .feats li::before{background-color:var(--ai);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230077E6' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E")}
 .fsec .kick{color:var(--ai-ink);background:var(--ai);border-color:#cfe8ff}
-#setup{background:linear-gradient(180deg,#f2f9ff,#e6f3ff);margin-inline:calc(var(--rx) + 1px)}
-@media (max-width:700px){#setup{margin-inline:0}}
+
+/* blue and black sections */
+.dk,.bl{color:#fff;margin-inline:calc(var(--rx) + 1px);position:relative;isolation:isolate}
+.dk{background:#0B1A2B}
+.bl{background:#0857D6}
+.bl::before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(60% 80% at 0% 0%,rgba(0,153,255,.5),transparent 70%)}
+.dk::before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(50% 70% at 100% 0%,rgba(0,119,230,.28),transparent 70%)}
+@media (max-width:700px){.dk,.bl{margin-inline:0}}
+.dk h2,.bl h2,.dk h3,.bl h3{color:#fff}
+.dk .lede{color:#aab6c4}.bl .lede{color:#d3e8ff}
+.dk .kick,.bl .kick,.fsec.dk .kick,.fsec.bl .kick{background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.22);color:#fff}
+.dk .kick::before,.bl .kick::before{background:#8FD3FF}
+.dk .feats,.bl .feats,.dk .feats li,.bl .feats li{border-color:rgba(255,255,255,.14)}
+.dk .feats b,.bl .feats b{color:#fff}
+.dk .feats span{color:#aab6c4}.bl .feats span{color:#d3e8ff}
+.dk .feats li::before{background-color:rgba(0,153,255,.22);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%238FD3FF' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E")}
+.bl .feats li::before{background-color:rgba(255,255,255,.16);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23ffffff' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E")}
+.dk .shot,.bl .shot{background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.12)}
+.dk .steps li{color:#e6edf5;background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.14)}
+.dk .steps li span{background:#0099FF;color:#fff}
+.dk .hub{border-color:rgba(255,255,255,.12)}
+/* section graphics */
+.gx{padding:22px 22px 18px;display:flex;flex-direction:column;align-items:stretch}
+.gx-h{display:flex;flex-direction:column;gap:4px}
+.gx-n{font-size:clamp(34px,3.4vw,46px);font-weight:600;letter-spacing:-.05em;line-height:1;color:var(--ink);font-variant-numeric:tabular-nums}
+.gx-n em{font-style:normal;color:#0099FF}
+.gx-h > span{font-size:14.5px;color:var(--muted)}
+.gx-clock{width:100%;max-width:330px;margin:14px auto 0;display:block;overflow:visible}
+.gx-clock text{font:11.5px Inter,sans-serif;fill:#8a96a3}
+.gx-clock text.b{font-size:13px;fill:#6B7785}
+.gx-clock circle.d{transition:fill .5s,r .25s;cursor:default}
+.gx-hint{font-size:13.5px;color:var(--muted);margin-top:10px;min-height:19px;text-align:center}
+.gx-hint b{color:var(--ink);font-weight:600}
+.gx-house{width:100%;max-width:380px;margin:18px auto 4px;display:block}
+.gx-house g,.gx-house path{transition:fill .6s,stroke .6s}
+.gx-steps,.gx-tog{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-top:14px}
+.gx-steps button,.gx-tog button{font:inherit;font-size:14px;border:1px solid var(--line);background:#fff;border-radius:99px;padding:7px 14px;cursor:pointer;color:var(--muted);transition:all .25s}
+.gx-steps button.on{border-color:#0099FF;color:#0077E6;background:#E8F5FF}
+.gx-tog button.on{background:var(--ink);border-color:var(--ink);color:#fff}
+.gx-ug{position:relative;width:100%;height:270px;margin-top:10px}
+.gx-ug i{position:absolute;left:0;top:0;width:18px;height:18px;border-radius:5px;transition:transform .9s cubic-bezier(.22,.61,.36,1),background .5s,opacity .5s}
+.gx-ug span{position:absolute;top:248px;font-size:12.5px;color:var(--muted);white-space:nowrap;transform:translateX(-50%);opacity:0;transition:opacity .4s}
+@media (max-width:520px){.gx{padding:16px 14px}.gx-ug i{width:14px;height:14px;border-radius:4px}.gx-ug span{font-size:11px}}
 </style>
 
 <body>
@@ -952,22 +993,25 @@ a.fs:hover{transform:translateY(-3px)}
         <ul class="feats"><li><b>Plans in, quote out</b><span>Plans, emails and texts become a takeoff and a drafted quote, at each customer’s price level, straight into your ERP.</span></li><li><b>Never miss a request</b><span>Calls, texts and emails answered, after hours too, with stock and delivery status in seconds.</span></li><li><b>Every open quote followed up</b><span>Until it’s won or lost, and re-priced when lumber moves.</span></li></ul>
       </div>
       <div class="shot">
-        <div class="doc mcard" data-seq="700" data-hold="3600" aria-label="Example: plans emailed in the morning become a priced quote ready for approval">
-          <div class="doc-h"><div><b>Quote · Lot 22 · Hillside Homes</b><small>Takeoff from plans emailed at 7:12 AM</small></div><span class="stamp" data-step data-o="99" data-wait="900">Quote ready</span></div>
-          <div class="fld2" data-step><span>2x10x16 SPF #2 · 86</span><b class="tv">$2,580</b><i class="tick"></i></div>
-          <div class="fld2" data-step><span>LVL 1-3/4 x 11-7/8 · 6</span><b class="tv">$1,140</b><i class="tick"></i></div>
-          <div class="fld2" data-step><span>7/16 OSB · 140 sheets</span><b class="tv">$2,310</b><i class="tick"></i></div>
-          <div class="fld2" data-step><span>Windows · 14 units</span><b class="tv">$15,200</b><i class="tick"></i></div>
-          <div class="fld2" data-step><span>Doors and trim</span><b class="tv">$8,600</b><i class="tick"></i></div>
-          <div class="fld2 tot" data-step><span>Total</span><b class="tv">$29,830</b></div>
-          <div class="doc-f" data-step><span class="chip2">Builder price level B</span><span class="chip2 g">Ready for approval · 10:40 AM</span></div>
+        <div class="mcard gx" id="gClock" aria-label="A 24-hour clock filling with answered calls, texts and emails, day and night">
+          <div class="gx-h"><b class="gx-n"><em>0</em> missed</b><span>Calls, texts and emails, around the clock</span></div>
+          <svg viewBox="0 0 300 300" class="gx-clock" aria-hidden="true">
+            <path d="M150 150 L22 150 A128 128 0 0 1 278 150 Z" fill="#F1F5F9"/>
+            <circle cx="150" cy="150" r="128" fill="none" stroke="#E6E9EE" stroke-width="2"/>
+            <text x="150" y="14" text-anchor="middle">Midnight</text>
+            <text x="150" y="296" text-anchor="middle">Noon</text>
+            <text x="150" y="104" text-anchor="middle" class="b">Yard closed</text>
+            <text x="150" y="206" text-anchor="middle" class="b">Yard open</text>
+            <g class="dots"></g>
+          </svg>
+          <div class="gx-hint">Hover a dot to see the request.</div>
         </div>
       </div>
     </div>
   </section>
 
   <!-- 2 FIELD SALES -->
-  <section id="field" class="fsec">
+  <section id="field" class="fsec dk">
     <div class="wrap prod rev">
       <div class="copy">
         <span class="kick">Field sales</span>
@@ -976,12 +1020,16 @@ a.fs:hover{transform:translateY(-3px)}
         <ul class="feats"><li><b>Every new job, the day it’s permitted</b><span>New permits, builders and job sites in your territory, with the person to call and the intro drafted.</span></li><li><b>In the hunt for every phase</b><span>Soba tracks each job and tells your rep to call before windows, doors or trim.</span></li><li><b>More from every customer</b><span>Quiet accounts flagged before a competitor takes them, and the rest of the house quoted with the framing.</span></li></ul>
       </div>
       <div class="shot">
-        <div class="feed mcard" data-seq="900" data-hold="3200" aria-label="Example: new jobs and next phases found this morning">
-          <div class="ib-h"><span class="scan"><i></i>Watching permits, job sites and accounts</span><small><b class="cnt" data-base="18">22</b> found today</small></div>
-          <div class="fr" data-step><span class="tg t1">Permit</span><div><b>14 Elm St · 3-story build</b><small>Superintendent · intro drafted</small></div><i class="tick" aria-label="Contact found"></i></div>
-          <div class="fr" data-step><span class="tg t2">New lots</span><div><b>Ridgeline · 24-lot subdivision</b><small>Builder · intro drafted</small></div><i class="tick" aria-label="Contact found"></i></div>
-          <div class="fr" data-step><span class="tg t3">Next phase</span><div><b>Lot 14 · windows next</b><small>Hillside Homes · call this week</small></div><i class="tick" aria-label="Contact found"></i></div>
-          <div class="fr" data-step><span class="tg t4">Gone quiet</span><div><b>Harbor Construction</b><small>No order in 6 weeks · win-back drafted</small></div><i class="tick" aria-label="Contact found"></i></div>
+        <div class="mcard gx" id="gHouse" aria-label="A house filling in as framing, windows, and doors and trim are sold, taking the job from $46,000 to $69,800">
+          <div class="gx-h"><b class="gx-n"><em class="tot">$46,000</em></b><span class="sub">Framing won</span></div>
+          <svg viewBox="0 0 300 220" class="gx-house" aria-hidden="true">
+            <rect x="40" y="196" width="220" height="12" rx="2" fill="#0099FF"/>
+            <g fill="none" stroke="#0099FF" stroke-width="3"><path d="M50 196V98M250 196V98M50 98L150 28L250 98"/><path d="M84 196V74M117 196V52M150 196V30M183 196V52M216 196V74" stroke-width="2"/></g>
+            <g class="p2" fill="#E6E9EE"><rect x="70" y="112" width="44" height="40" rx="3"/><rect x="186" y="112" width="44" height="40" rx="3"/><rect x="132" y="62" width="36" height="30" rx="3"/></g>
+            <g class="p3" fill="#E6E9EE"><rect x="130" y="140" width="40" height="56" rx="3"/></g>
+            <path class="p3s" d="M44 100L150 24L256 100" fill="none" stroke="#E6E9EE" stroke-width="4"/>
+          </svg>
+          <div class="gx-steps"><button class="on" data-i="1">Framing</button><button data-i="2">Windows</button><button data-i="3">Doors and trim</button></div>
         </div>
       </div>
     </div>
@@ -1025,7 +1073,7 @@ a.fs:hover{transform:translateY(-3px)}
   </section>
 
   <!-- 4 COMMAND CENTER -->
-  <section id="command" class="fsec">
+  <section id="command" class="fsec bl">
     <div class="wrap prod rev">
       <div class="copy">
         <span class="kick">Command center</span>
@@ -1034,14 +1082,10 @@ a.fs:hover{transform:translateY(-3px)}
         <ul class="feats"><li><b>Know why quotes are lost</b><span>Priced out, too slow, out of stock or never followed up, and what to stock because of it.</span></li><li><b>Every rep and location, live</b><span>Quotes, win rate, reply time and sales against goal. No reports to build.</span></li><li><b>Run every yard as one</b><span>Stock found across locations, and what works at one yard shared with the rest.</span></li></ul>
       </div>
       <div class="shot">
-        <div class="doc lq mcard" data-seq="700" data-hold="3600" aria-label="Example: why quotes were lost this month, and what to do about it">
-          <div class="doc-h"><div><b>Lost quotes · last 30 days</b><small>All yards · 64 quotes</small></div></div>
-          <div class="lrow" data-step><span>Priced out</span><span class="bar"><i style="--w:38%"></i></span><b>38%</b></div>
-          <div class="lrow" data-step><span>Too slow</span><span class="bar"><i style="--w:27%"></i></span><b>27%</b></div>
-          <div class="lrow" data-step><span>Out of stock</span><span class="bar"><i style="--w:21%"></i></span><b>21%</b></div>
-          <div class="lrow" data-step><span>No follow-up</span><span class="bar"><i style="--w:14%"></i></span><b>14%</b></div>
-          <div class="yards" data-step><div><small>Win rate</small><b>Main St 41%</b></div><div><small>Win rate</small><b>Route 9 33%</b></div><div><small>Reply time</small><b>12 min</b></div></div>
-          <div class="doc-f" data-step><span class="chip2">Stock more 2x10x16 at Route 9</span><span class="chip2 g">6 open quotes to chase</span></div>
+        <div class="mcard gx" id="gGrid" aria-label="Every quote from every yard as squares, which regroup by the reason each lost quote was lost">
+          <div class="gx-h"><b class="gx-n"><em class="n">64</em> <span class="w">quotes</span></b><span class="sub">Every quote from every yard</span></div>
+          <div class="gx-ug"></div>
+          <div class="gx-tog"><button class="on" data-v="0">All quotes</button><button data-v="1">Why we lost</button></div>
         </div>
       </div>
     </div>
@@ -1075,7 +1119,7 @@ a.fs:hover{transform:translateY(-3px)}
   </section>
 
   <!-- SETUP -->
-  <section id="setup">
+  <section id="setup" class="dk">
     <div class="wrap how-grid">
       <div>
         <span class="kick">Setup</span>
@@ -1262,6 +1306,54 @@ let ticking=false; addEventListener('scroll',()=>{ if(!ticking){ ticking=true; r
   if(!('IntersectionObserver' in window)){ b.classList.add('in'); return; }
   const io=new IntersectionObserver(es=>es.forEach(e=>{ if(e.isIntersecting){ b.classList.add('in'); io.disconnect(); } }),{threshold:.3});
   io.observe(b);
+})();
+
+/* section graphics: clock, house, quote grid */
+(function(){
+  const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const seen=new Set();
+  const io='IntersectionObserver' in window?new IntersectionObserver(es=>es.forEach(e=>e.isIntersecting?seen.add(e.target):seen.delete(e.target)),{threshold:.2}):null;
+  const live=el=>!io||seen.has(el);
+  const fmt=n=>'$'+Math.round(n).toLocaleString('en-US');
+  function tween(el,from,to,ms){if(RM){el.textContent=fmt(to);return}const t0=performance.now();(function k(t){const p=Math.min(1,(t-t0)/ms),e=1-Math.pow(1-p,3);el.textContent=fmt(from+(to-from)*e);if(p<1)requestAnimationFrame(k)})(t0)}
+
+  const C=document.getElementById('gClock');
+  if(C){io&&io.observe(C);const g=C.querySelector('.dots'),hint=C.querySelector('.gx-hint'),NS='http://www.w3.org/2000/svg';
+    const asks=['20 sheets of 3/4 ply · in stock, on Thursday\'s truck','Where\'s my delivery? · two stops away','Price on 2x10x16 · quoted in 40 seconds','LVL for Lot 9 · quote sent','Can you deliver Saturday? · booked','Plans for Lot 22 · takeoff started'];
+    function add(fill){const h=Math.random()*24,a=h/24*Math.PI*2-Math.PI/2,r=100+Math.random()*18,x=150+Math.cos(a)*r,y=150+Math.sin(a)*r;
+      const c=document.createElementNS(NS,'circle');c.setAttribute('class','d');c.setAttribute('cx',x.toFixed(1));c.setAttribute('cy',y.toFixed(1));c.setAttribute('r',6);c.setAttribute('fill',fill?'#0099FF':'#C9D3DE');g.appendChild(c);
+      const hr=Math.floor(h),lab=`${(hr%12)||12}:${String(Math.floor(Math.random()*60)).padStart(2,'0')} ${hr<12?'AM':'PM'}`,ask=asks[Math.floor(Math.random()*asks.length)];
+      c.addEventListener('mouseenter',()=>{hint.innerHTML=`<b>${lab}</b> · ${ask}`;c.setAttribute('r',9)});c.addEventListener('mouseleave',()=>c.setAttribute('r',6));
+      if(!fill)setTimeout(()=>c.setAttribute('fill','#0099FF'),500);
+      if(g.children.length>64)g.removeChild(g.firstChild)}
+    for(let i=0;i<24;i++)add(true);
+    if(!RM)setInterval(()=>{if(live(C))add(false)},300)}
+
+  const Hs=document.getElementById('gHouse');
+  if(Hs){io&&io.observe(Hs);const B='#0099FF',G='#E6E9EE',tot=Hs.querySelector('.tot'),sub=Hs.querySelector('.sub');let sold=1,user=false,cur=46000;
+    const T=[0,46000,61200,69800],L=['','Framing won','Framing and windows','The whole house · +52%'];
+    function paint(){Hs.querySelector('.p2').setAttribute('fill',sold>=2?B:G);Hs.querySelector('.p3').setAttribute('fill',sold>=3?B:G);Hs.querySelector('.p3s').setAttribute('stroke',sold>=3?B:G);
+      Hs.querySelectorAll('.gx-steps button').forEach(b=>b.classList.toggle('on',+b.dataset.i<=sold));sub.textContent=L[sold];tween(tot,cur,T[sold],700);cur=T[sold]}
+    Hs.querySelector('.gx-steps').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;user=true;sold=+b.dataset.i;paint()});
+    if(RM){sold=3;paint()}else setInterval(()=>{if(user||!live(Hs))return;sold=sold%3+1;paint()},2000)}
+
+  const Gr=document.getElementById('gGrid');
+  if(Gr){io&&io.observe(Gr);const box=Gr.querySelector('.gx-ug'),n=Gr.querySelector('.n'),w=Gr.querySelector('.w'),sub=Gr.querySelector('.sub');
+    const kinds=[];for(let i=0;i<64;i++)kinds.push(i<24?'won':i<30?'open':'lost');
+    const COL={won:'#0099FF',open:'#8FD3FF',lost:'#C9D3DE'},R=['Priced out','Too slow','Out of stock','No follow-up'],RC=[13,9,7,5],RCOL=['#0B4F8A','#0077E6','#0099FF','#8FD3FF'];
+    const cells=kinds.map(k=>{const c=document.createElement('i');c.style.background=COL[k];box.appendChild(c);return c});
+    const labs=R.map(r=>{const t=document.createElement('span');t.textContent=r;box.appendChild(t);return t});
+    const order=[...cells.keys()].sort(()=>Math.random()-.5);let mode=0,user=false;
+    function lay(){const W=box.clientWidth,sz=cells[0].offsetWidth||18,gp=Math.round(sz*.35),st=sz+gp;
+      if(!mode){const c8=8,ox=(W-(c8*st-gp))/2;order.forEach((ci,p)=>{const c=cells[ci];c.style.transform=`translate(${ox+(p%c8)*st}px,${20+Math.floor(p/c8)*st}px)`;c.style.opacity=1;c.style.background=COL[kinds[ci]]});labs.forEach(l=>l.style.opacity=0);
+        n.textContent='64';w.textContent='quotes';sub.textContent='Every quote from every yard';return}
+      const cw=W/4;let li=0;const lost=kinds.map((k,i)=>i).filter(i=>kinds[i]==='lost');
+      R.forEach((r,ri)=>{for(let j=0;j<RC[ri];j++){const c=cells[lost[li++]];c.style.transform=`translate(${ri*cw+(cw-(3*st-gp))/2+(j%3)*st}px,${238-sz-Math.floor(j/3)*st}px)`;c.style.background=RCOL[ri]}labs[ri].style.left=(ri*cw+cw/2)+'px';labs[ri].style.opacity=1});
+      cells.forEach((c,i)=>{if(kinds[i]!=='lost')c.style.opacity=0});n.textContent='34';w.textContent='lost';sub.textContent='Sorted by why, so you know what to fix'}
+    function set(v){mode=v;Gr.querySelectorAll('.gx-tog button').forEach(b=>b.classList.toggle('on',+b.dataset.v===v));lay()}
+    Gr.querySelector('.gx-tog').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;user=true;set(+b.dataset.v)});
+    addEventListener('resize',lay);set(0);
+    if(!RM)setInterval(()=>{if(user||!live(Gr))return;set(mode?0:1)},3800)}
 })();
 </script>
 </body>
